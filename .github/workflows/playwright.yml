@@ -19,6 +19,14 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
+      env:
+        BASE_URL: ${{ secrets.BASE_URL }}
+        EVENTHUB_ADMIN1_EMAIL: ${{ secrets.EVENTHUB_ADMIN1_EMAIL }}
+        EVENTHUB_ADMIN1_PASSWORD: ${{ secrets.EVENTHUB_ADMIN1_PASSWORD }}
+        EVENTHUB_ADMIN2_EMAIL: ${{ secrets.EVENTHUB_ADMIN2_EMAIL }}
+        EVENTHUB_ADMIN2_PASSWORD: ${{ secrets.EVENTHUB_ADMIN2_PASSWORD }}
+        EVENTHUB_INVALID_EMAIL: ${{ secrets.EVENTHUB_INVALID_EMAIL }}
+        EVENTHUB_INVALID_PASSWORD: ${{ secrets.EVENTHUB_INVALID_PASSWORD }}
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
