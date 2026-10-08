@@ -5,7 +5,27 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:auth": "playwright test --project=auth-chromium"
+    "test:auth": "playwright test --project=auth-chromium",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+
+    "bdd": "cucumber-js",
+    "bdd:smoke": "cucumber-js --tags '@smoke'",
+    "bdd:regression": "cucumber-js --tags '@regression'",
+
+    "report:playwright": "playwright show-report reports/playwright",
+    "report:allure": "allure generate reports/allure -o reports/allure-report",
+    "report:allure:open": "allure open reports/allure-report",
+    
+    "clean": "node utils/clean-reports.js"
   },
   "repository": {
     "type": "git",
@@ -20,6 +40,7 @@
   "devDependencies": {
     "@cucumber/cucumber": "^13.2.1",
     "@cucumber/messages": "^34.2.1",
+    "@playwright/cli": "^0.1.22",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.3",
     "allure-cucumberjs": "^3.12.2",
