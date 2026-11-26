@@ -1,0 +1,1 @@
+{"attachments":[],"errors":[{"message":"beforeEach hook failed: TypeError: adminManageBookingsPage.open is not a function","trace":"TypeError: adminManageBookingsPage.open is not a function\n    at C:\\Users\\shiezaballa\\eventhub-ui-playwright-framework\\tests\\admin\\manage-bookings.crud.spec.js:7:39","timestamp":1795405018197}]}

@@ -82,6 +82,7 @@ class AdminManageEventsPage {
                 response.url().endsWith('/api/events') &&
                 response.request().method() === 'POST'
         );
+        
         await this.eventForm.addEventButtonClick();
         const response = await createEventResponse;
         const { data: createdEvent } = await response.json();

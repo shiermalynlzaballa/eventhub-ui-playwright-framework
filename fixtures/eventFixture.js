@@ -5,6 +5,7 @@
 const { test: authenticatedTest, expect } = require('./authFixture');
 const { EventsPage } = require('../pages/events/EventsPage');
 const { AdminManageEventsPage } = require('../pages/admin/AdminManageEventsPage');
+const { AdminManageBookingsPage } = require('../pages/admin/AdminManageBookingsPage');
 const { deleteEvent } = require('../utils/helpers/event-api');
 
 exports.test = authenticatedTest.extend({
@@ -21,6 +22,12 @@ exports.test = authenticatedTest.extend({
         const adminManageEventsPage = new AdminManageEventsPage(authenticatedPage);
         await authenticatedPage.goto('/admin/events');
         await use(adminManageEventsPage);
+    },
+
+    adminManageBookingsPage: async ({ authenticatedPage }, use) => {
+        const adminManageBookingsPage = new AdminManageBookingsPage(authenticatedPage);
+        await authenticatedPage.goto('/admin/bookings');
+        await use(adminManageBookingsPage);
     },
 
     eventForm: async ({ adminManageEventsPage }, use) => {

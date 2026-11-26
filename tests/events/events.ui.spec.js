@@ -36,7 +36,6 @@ test.describe('Events - List', () => {
         await eventsPage.filterByCategory('Conference');
         await expect(eventsPage.eventCards.first()).toBeVisible();
         await expect(eventsPage.eventCards.first()).toHaveText(/Conference/i);
-        //await page.pause();
     });
 
     test('Filters events by city', async ({ eventsPage }) => {
@@ -53,7 +52,6 @@ test.describe('Events - List', () => {
         await expect(eventsPage.cityFilter).toHaveValue('Hyderabad');
         await expect(eventsPage.eventCards).toHaveCount(1);
         await expect(eventsPage.eventCards.first()).toHaveText(/World Tech Summit/i);
-        //await expect(eventsPage.noSearchResultsMessage).toBeVisible();
     });
 
     test('Clears search and filters to show all events', async ({ eventsPage }) => {

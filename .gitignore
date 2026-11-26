@@ -8,6 +8,8 @@
 .playwright-mcp/
 .vscode/
 
+allure-results/
+
 node_modules/
 /test-results/
 /playwright-report/

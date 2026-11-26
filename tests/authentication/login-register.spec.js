@@ -1,5 +1,3 @@
-// 
-
 const { test, expect } = require('@playwright/test');
 const { LoginPage } = require('../../pages/LoginPage');
 const { RegisterPage } = require('../../pages/RegisterPage');
@@ -16,7 +14,6 @@ test.describe('User Account Registration', () => {
     });
 
     test('Navigate from Login page to Registration page', async () => {
-        //await loginPage.goToRegisterUserPage();
         await loginPage.expectNavigatedToLoginPage();
         await loginPage.goToRegisterUserPage();
         await registerPage.expectNavigatedToRegisterPage();
